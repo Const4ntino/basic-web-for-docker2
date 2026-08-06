@@ -1,0 +1,75 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.galeria {
+    @include m.contenedor;
+
+    &-imagenes {
+        @include m.grid(1, 2rem);
+
+        @include m.phone {
+            @include m.grid(2, 2rem);
+        }
+
+        @include m.tablet {
+            @include m.grid(3, 2rem);
+        }
+
+        @include m.desktop {
+            @include m.grid(4, 2rem);
+        }
+
+        img {
+            height: 20rem;
+            object-fit: cover;
+            cursor: pointer;
+        }
+    }
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(v.$negro, 0.5);
+
+    display: grid;
+    place-items: center;
+    animation: fadeIn ease-out .2s;
+
+    img {
+        max-width: 100rem;
+    }
+
+    &.fade-out {
+        animation: fadeOut ease-out .2s;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.btn-cerrar {
+    background-color: v.$negro;
+    color: v.$blanco;
+    border: none;
+    border-radius: .8rem;
+    padding: 1rem;
+    cursor: pointer;
+}
